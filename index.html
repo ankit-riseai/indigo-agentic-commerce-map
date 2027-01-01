@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndiGo agentic commerce flow</title>
+<meta name="claude:search" content="A concise drill-down flow of IndiGo's agentic commerce architecture: nine connected stages from customer to records, each opening into groups, then options and steps, then one-line detail. Enabling layers and governance drill the same way; journey tracing follows a booking, disruption or retry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#070b2b);--ink:light-dark(#0b1036,#e9ecff);--mut:light-dark(#4b527a,#a9b0dc);--line:light-dark(#dfe2f3,#252c63);--card:light-dark(#f5f6fd,#0f1540);--card2:light-dark(#fff,#141b4d);--ind:light-dark(#001b94,#7d8cff);--indbg:light-dark(#001b94,#1b2aa0);--read:light-dark(#0b8f7c,#1f9f8a);--write:light-dark(#d4441c,#d9572e);--acc:light-dark(#00a6d6,#3fd1ff);--hi:#ffcf00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:8px 16px}
+.bar h1{font:600 18px "Space Grotesk",Inter;color:var(--ind);margin:0 8px 0 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.seg button{height:40px;padding:0 12px;border:0;border-right:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ind);color:#fff}
+.bar select{height:40px;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:0 8px;font-size:16px}
+.key{display:flex;gap:10px;font-size:12px;color:var(--mut);margin-left:auto}
+.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.wrapx{overflow-x:auto}
+.row{position:relative;display:flex;gap:26px;align-items:flex-start;padding:34px 16px 14px;min-width:min-content}
+.row.sub{padding-top:8px}
+#wires{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.col{flex:1 1 0;min-width:118px}
+.col.open{flex:0 0 260px}
+.hd{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:12px;padding:8px 30px 8px 10px;cursor:pointer;position:relative;background:var(--indbg);color:#fff;min-height:64px;transition:opacity .2s,box-shadow .2s}
+.hd[data-plane=read]{background:var(--read)}.hd[data-plane=write]{background:var(--write)}
+.hd b{display:block;font:600 16px/1.15 "Space Grotesk",Inter}
+.hd small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+.hd .n{font-size:11px;opacity:.7}
+.pm{position:absolute;right:7px;top:7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 Inter;background:#ffffff2e}
+.kids{display:none}.open>.kids{display:block}
+.g{margin-top:6px;border-left:2px solid var(--line);padding-left:7px}
+.g>button{all:unset;box-sizing:border-box;display:flex;width:100%;align-items:center;gap:6px;cursor:pointer;padding:6px 8px;border-radius:8px;background:var(--card);font-weight:600;color:var(--ind);min-height:36px}
+.g>button .pm,.it>button .pm{position:static;flex:none;width:18px;height:18px;font-size:13px;background:var(--line);color:var(--ind)}
+.g.open>button .pm,.it.open>button .pm{background:var(--ind);color:#fff}
+.g>button .c{margin-left:auto;font-weight:500;font-size:11px;color:var(--mut)}
+.items{display:flex;flex-direction:column;gap:5px;margin:5px 0 3px}
+.items.f{gap:13px}
+.items.f>.it:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);color:var(--ind);font-size:11px;line-height:1}
+.it{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:8px;transition:opacity .2s,box-shadow .2s}
+.it>button,.it>span{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;font-weight:500;cursor:pointer;min-height:34px}
+.it>span{cursor:default}
+.it.ill{background:light-dark(#fff8d6,#2f2a05);border:1.5px dashed #c9a400}
+.tag{font:600 10px Inter;padding:1px 5px;border-radius:4px;background:#c9a400;color:#1a1400;margin-left:auto}
+.det{padding:0 8px 7px 32px;color:var(--mut);font-size:13px}
+.det p{margin:0 0 4px}
+.det .x{display:flex;flex-wrap:wrap;gap:4px}
+.det .x span{font-size:12px;padding:2px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.rdim{opacity:.18}
+.hl{box-shadow:0 0 0 3px var(--hi)!important;opacity:1!important}
+.col.touch>.hd{border-color:var(--acc)}
+.lay>.hd{background:var(--card);color:var(--ink);border-color:var(--line);min-height:56px}
+.gov>.hd{background:transparent;color:var(--ink);border:2px dashed var(--line);min-height:56px}
+.lay>.hd .pm,.gov>.hd .pm{background:var(--line);color:var(--ind)}
+.ticks{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0 2px}
+.ticks span{font-size:10.5px;padding:1px 5px;border-radius:4px;background:var(--ind);color:#fff}
+.lbl{margin:12px 16px 0;font:600 13px Inter;color:var(--mut)}
+#cap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:50;width:min(560px,calc(100% - 24px));background:var(--indbg);color:#fff;border-radius:12px;padding:8px 10px;display:none;align-items:center;gap:8px;box-shadow:0 10px 30px #0006}
+#cap.on{display:flex}
+#cap span{flex:1}
+#cap button{min-height:40px;min-width:44px;border-radius:8px;border:1px solid #fff5;background:#fff1;color:#fff;cursor:pointer}
+.pad{height:90px}
+#tip{position:fixed;z-index:60;max-width:340px;background:light-dark(#0b1036,#e9ecff);color:light-dark(#fff,#0b1036);border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45;box-shadow:0 10px 28px #0005;pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+#tip b{display:block;font:600 10.5px Inter;letter-spacing:.02em;opacity:.7;margin-bottom:3px}
+</style>
+<nav class="bar">
+<h1>IndiGo agentic commerce</h1>
+<div class="seg" id="depth" aria-label="Depth"><button data-d="1" aria-pressed="true">Flow</button><button data-d="2">Groups</button><button data-d="3">Steps</button><button data-d="4">Detail</button></div>
+<select id="jr" aria-label="Trace a journey"><option value="">Trace a journey</option></select>
+<select id="rt" aria-label="Filter by route"><option value="">All routes</option><option value="d">Direct</option><option value="i">Intermediary</option><option value="o">OTA</option><option value="b">Browser</option></select>
+<span class="key"><span><i style="background:var(--indbg)"></i>Access and control</span><span><i style="background:var(--read)"></i>Read</span><span><i style="background:var(--write)"></i>Write</span><span><i style="background:#c9a400"></i>Illustrative</span></span>
+</nav>
+<div class="wrapx"><div class="row" id="flow"><svg id="wires" aria-hidden="true"></svg></div></div>
+<p class="lbl">Enabling layers</p>
+<div class="wrapx"><div class="row sub" id="lays"></div></div>
+<p class="lbl">Governance</p>
+<div class="wrapx"><div class="row sub" id="govs"></div></div>
+<div class="pad"></div>
+<div id="tip" role="tooltip"></div>
+<script src="tips.js"></script>
+<div id="cap" role="status"><button id="jp" aria-label="Previous step">←</button><span id="jt"></span><button id="jn" aria-label="Next step">→</button><button id="jx" aria-label="Close journey">×</button></div>
+<script>
+{
+const S=[
+{k:'customer',t:'Customer',s:'Owns intent',pl:'',g:[
+ {h:'Does',f:1,i:[{k:'c.intent',t:'Expresses intent',d:'States outcomes, not screens'},{k:'c.mandate',t:'Grants mandate',d:'Sets actions, spend and validity',x:['Confirmation thresholds','Revocable any time']},{k:'c.control',t:'Monitors and revokes',d:'IndiGo view of connected agents'}]},
+ {h:'Autonomy',i:[{k:'c.confirm',t:'Confirm each action',d:'Agent proposes, customer approves'},{k:'c.auto',t:'Autonomous in limits',d:'Acts alone inside the mandate'},{k:'c.step',t:'Step-up',d:'Extra check for payments and refunds'}]},
+ {h:'Who owns what',i:[{k:'c.own1',t:'Assistant',d:'Conversation and intent'},{k:'c.own2',t:'IndiGo',d:'Identity, loyalty, travel record, fulfilment'}]}]},
+{k:'assistant',t:'Assistant',s:'Owns conversation',pl:'',g:[
+ {h:'Types',i:[{k:'a.ext',t:'External',d:'Gemini, ChatGPT, Muse',x:['Standard trust tier']},{k:'a.native',t:'Travel-native',d:'Often reaches IndiGo via intermediaries'},{k:'a.own',t:'IndiGo-owned',d:'6Eskai',x:['Higher trust tier','Broader default authority']}]},
+ {h:'Behaviour',i:[{k:'a.shop',t:'Shops',d:'Search, compare, explain'},{k:'a.mon',t:'Monitors',d:'Fares, disruption, check-in'},{k:'a.sub',t:'Subscribes',d:'Events instead of polling'},{k:'a.amp',t:'Amplifies reads',d:'Far more reads than human channels'}]},
+ {h:'Journey scope',f:1,i:[{k:'a.j1',t:'Shop'},{k:'a.j2',t:'Book and pay'},{k:'a.j3',t:'Service'},{k:'a.j4',t:'Check-in'},{k:'a.j5',t:'Disruption'},{k:'a.j6',t:'Refund'}]}]},
+{k:'route',t:'Route',s:'Four ways in',pl:'',g:[
+ {h:'Options',i:[{k:'r.d',r:'d',t:'Direct',d:'Agent calls IndiGo',x:['No intermediary markup','Full bundles and loyalty','IndiGo as merchant']},{k:'r.i',r:'i',t:'Intermediary',d:'Duffel-type platform',x:['Same offer contract','Must pass origin agent','Risk: search amplification']},{k:'r.o',r:'o',t:'OTA',d:'MakeMyTrip-type marketplace',x:['OTA owns the journey','Separate policy','Risk: IndiGo as supplier only']},{k:'r.b',r:'b',t:'Browser',d:'Agent drives goindigo.in',x:['Protect and measure','Not the target','Nudge to structured access']}]},
+ {h:'Delegation chain',f:1,i:[{k:'r.c1',t:'Customer'},{k:'r.c2',t:'Assistant'},{k:'r.c3',t:'Intermediary',d:'Optional',r:'io'},{k:'r.c4',t:'IndiGo',d:'Decides if evidence is enough'}]}]},
+{k:'boundary',t:'Boundary',s:'One entry point',pl:'',r:'dio',g:[
+ {h:'Components',i:[{k:'b.gw',t:'API gateway',d:'Identity, schema, quotas'},{k:'b.mcp',t:'MCP / REST',d:'More than one protocol'},{k:'b.ev',t:'Event gateway',d:'Push, not polling'},{k:'b.reg',t:'Registry',d:'Certified callers'},{k:'b.portal',t:'Developer portal',d:'Onboard and certify'}]},
+ {h:'Contract',i:[{k:'b.offers',t:'Offers, not fares',d:'Outcome-level objects'},{k:'b.fresh',t:'Freshness tags',d:'Source, version, timestamp'},{k:'b.shared',t:'Shared capabilities',d:'Same as web and app'}]}]},
+{k:'trust',t:'Trust',s:'IndiGo decides',pl:'',r:'dio',g:[
+ {h:'Checks',f:1,i:[{k:'t.caller',t:'Certified caller'},{k:'t.origin',t:'Origin agent'},{k:'t.auth',t:'Customer auth',d:'Step-up if sensitive'},{k:'t.mandate',t:'Mandate',d:'Checked at execution time'},{k:'t.policy',t:'Traffic policy',d:'Context-aware'},{k:'t.admit',t:'Admit / throttle / reject'}]},
+ {h:'Policy objects',i:[{k:'t.scope',t:'Mandate scope',x:['Passengers and journey','Allowed actions','Spend limits','Validity','Confirmation thresholds']},{k:'t.cpol',t:'Caller policy',x:['Legal identity','Trust tier','Capabilities','Data rights','Traffic budget']},{k:'t.ev',t:'Evidence',x:['Mandate reference','Attribution chain','Transaction ID','Idempotency key','Outcome']}]},
+ {h:'Rules',i:[{k:'t.pnr',t:'PNR + name ≠ authority'},{k:'t.wins',t:'IndiGo mandate wins',d:'Agent consent only supplements'},{k:'t.rev',t:'Revoked = blocked',d:'Whatever token the agent holds'}]}]},
+{k:'serving',t:'Serving',s:'Read plane',pl:'read',r:'dio',g:[
+ {h:'Offer pipeline',f:1,i:[{k:'s.intent',t:'Search intent'},{k:'s.coal',t:'Coalesce and cache',d:'Merge equal searches'},{k:'s.engine',t:'Offer engine',d:'Complete, bookable offer'},{k:'s.store',t:'Offer store',d:'Persist and share'},{k:'s.out',t:'To execution',d:'Cache is never authority'}]},
+ {h:'Offer',i:[{k:'s.cont',t:'Contents',x:['Itinerary','Price','Bundle','Ancillaries','Conditions','Expiry','Offer ID']},{k:'s.life',t:'Lifecycle',x:['Created','Published','Reserved','Booked','Expired','Cancelled']}]},
+ {h:'Reuse',i:[{k:'s.reuse',t:'Shared',d:'Only if context is equivalent'},{k:'s.scoped',t:'Customer-scoped',d:'Personal offers stay personal'},{k:'s.regen',t:'Regenerate',d:'When nothing fits'}]},
+ {h:'Travel twin',i:[{k:'s.tw1',t:'Shared state',x:['Schedules','Flight status','Availability','Disruption','Policy content']},{k:'s.tw2',t:'Customer state',x:['Trip view','Passengers','Check-in','Recovery','Document links']},{k:'s.tw3',t:'Controls',x:['Source and version','Freshness SLA','Out-of-order','Divergence','Reconcile']}]},
+ {h:'More twins',i:[{k:'s.i1',ill:1,t:'Flight-ops twin',d:'Predict disruption early'},{k:'s.i2',ill:1,t:'Pricing twin',d:'Test offer-reuse rules'},{k:'s.i3',ill:1,t:'Airport twin',d:'Check-in and boarding reads'},{k:'s.i4',ill:1,t:'Mandate twin',d:'What an agent may do'}]},
+ {h:'Behaviour',i:[{k:'s.stale',t:'Bounded staleness'},{k:'s.deg',t:'Degrades first',d:'Under load or disruption'},{k:'s.first',t:'Agents first',d:'Other channels later'}]}]},
+{k:'cap',t:'Capabilities',s:'Shared by all channels',pl:'',g:[
+ {h:'Capabilities',i:[{k:'k.search',t:'Search',d:'From the read plane'},{k:'k.book',t:'Book and pay'},{k:'k.manage',t:'Manage booking',d:'Trip view from the twin'},{k:'k.anc',t:'Ancillaries'},{k:'k.change',t:'Changes'},{k:'k.checkin',t:'Check-in',d:'Via GoNow'},{k:'k.dis',t:'Disruption',d:'Rebook within mandate'},{k:'k.refund',t:'Refunds'}]},
+ {h:'Used by',i:[{k:'k.u1',t:'Agents'},{k:'k.u2',t:'Web and app'},{k:'k.u3',t:'6Eskai'},{k:'k.u4',t:'Contact centre'},{k:'k.u5',t:'Airport'}]}]},
+{k:'exec',t:'Execution',s:'Write plane',pl:'write',g:[
+ {h:'Commit',f:1,i:[{k:'e.val',t:'Validate mandate'},{k:'e.reval',t:'Revalidate',d:'Price, seats, eligibility'},{k:'e.wf',t:'Workflow state',d:'Survives timeouts'},{k:'e.idem',t:'Idempotency',d:'No duplicates'},{k:'e.commit',t:'Commit',d:'Only in the system of record'},{k:'e.out',t:'Outcome event'}]},
+ {h:'If it fails',i:[{k:'e.retry',t:'Agent retry',d:'Query outcome, never repeat'},{k:'e.unclear',t:'Unclear result',d:'Ask Navitaire or payments'},{k:'e.partial',t:'Partial failure',d:'Compensate and reconcile'},{k:'e.human',t:'Stuck',d:'Escalate to a person'}]}]},
+{k:'sor',t:'Records',s:'Authoritative',pl:'write',g:[
+ {h:'Core systems',i:[{k:'o.nav',t:'Navitaire',d:'Price, book, service'},{k:'o.gonow',t:'GoNow',d:'Check-in, boarding'},{k:'o.pay',t:'Payments',d:'Tokens, refunds'},{k:'o.loy',t:'Loyalty',d:'Entitlements'},{k:'o.ops',t:'Flight ops',d:'Disruption events'}]},
+ {h:'Feedback',f:1,i:[{k:'o.cdc',t:'Events / CDC'},{k:'o.twin',t:'Twin updated'}]}]}];
+const LY=[
+{k:'l.reg',t:'Registry',s:'Who is calling',touch:['route','boundary','trust','exec'],g:[
+ {h:'Steps',f:1,i:[{k:'lr.cert',t:'Certify'},{k:'lr.tier',t:'Trust tier'},{k:'lr.kill',t:'Suspend / revoke',d:'Independent of the mandate'},{k:'lr.attr',t:'Attribute',d:'Caller and origin agent'}]},
+ {h:'Example tiers',i:[{k:'lr.t1',t:'IndiGo agent'},{k:'lr.t2',ill:1,t:'Strategic partner'},{k:'lr.t3',ill:1,t:'Standard partner'},{k:'lr.t4',t:'Browser',d:'Protected, read-only',r:'b'}]}]},
+{k:'l.man',t:'Mandates',s:'Delegated authority',touch:['customer','assistant','trust','exec'],g:[
+ {h:'Lifecycle',f:1,i:[{k:'lm.grant',t:'Grant'},{k:'lm.scope',t:'Scope'},{k:'lm.val',t:'Validate',d:'At every commit'},{k:'lm.amend',t:'Amend'},{k:'lm.rev',t:'Revoke',d:'Immediate'}]},
+ {h:'Rollout',f:1,i:[{k:'lm.pilot',t:'Pilot',d:'Narrow mandates'},{k:'lm.prod',t:'Production',d:'Risk-tiered'}]},
+ {h:'Open',i:[{k:'lm.reg',t:'India regulation',d:'Still to confirm'}]}]},
+{k:'l.prot',t:'Protection',s:'Context-aware limits',touch:['boundary','trust','serving','exec','sor'],g:[
+ {h:'Dimensions',i:[{k:'lp.1',t:'Caller'},{k:'lp.2',t:'Capability'},{k:'lp.3',t:'Concurrency'},{k:'lp.4',t:'Backend cost'},{k:'lp.5',t:'Operating state'},{k:'lp.6',t:'Behaviour',d:'Retries, polling, abuse'}]},
+ {h:'Modes',f:1,i:[{k:'lp.m1',t:'Normal'},{k:'lp.m2',t:'Peak'},{k:'lp.m3',t:'Disruption',d:'Reserve recovery capacity'},{k:'lp.m4',t:'Degraded'}]}]},
+{k:'l.ev',t:'Events',s:'Event-first sync',touch:['assistant','boundary','serving','exec','sor'],g:[
+ {h:'Path',f:1,i:[{k:'le.src',t:'Source change'},{k:'le.cdc',t:'Event / CDC'},{k:'le.twin',t:'Twin update',d:'Deduplicated, reordered'},{k:'le.sub',t:'Subscriptions',d:'Pushed to agents'}]},
+ {h:'Repair',i:[{k:'le.miss',t:'Missed events',d:'API reconcile'},{k:'le.div',t:'Divergence',d:'Detect and correct'}]}]},
+{k:'l.tr',t:'Traceability',s:'End-to-end trail',touch:['customer','assistant','route','boundary','trust','serving','cap','exec','sor'],g:[
+ {h:'Trail',f:1,i:[{k:'lt.id',t:'Intent ID'},{k:'lt.chain',t:'Attribution chain',d:'Customer, agent, intermediary'},{k:'lt.audit',t:'Audit'},{k:'lt.cost',t:'Cost per intent'}]},
+ {h:'Measures',i:[{k:'lt.m1',t:'Source calls per intent'},{k:'lt.m2',t:'Cache hit rate'},{k:'lt.m3',t:'Commit certainty'},{k:'lt.m4',t:'Servicing completion'},{k:'lt.m5',t:'Disruption capacity'}]}]}];
+const GV=[
+{k:'g.comm',t:'Commercial',s:'Direct vs partners',g:[
+ {h:'Posture',i:[{k:'gc.p',t:'Partner early',x:['Google, OpenAI, Meta, Microsoft','Travel-native agents']},{k:'gc.d',t:'Differentiate direct',x:['No markup','Full bundles','End-to-end servicing']}]},
+ {h:'Open',i:[{k:'gc.mor',t:'Merchant of record'},{k:'gc.prop',t:'Direct vs OTA terms'}]}]},
+{k:'g.own',t:'Owners',s:'Cross-functional',g:[
+ {h:'Teams',i:[{k:'go.1',t:'Distribution'},{k:'go.2',t:'Architecture'},{k:'go.3',t:'API platform'},{k:'go.4',t:'Data and events'},{k:'go.5',t:'Security and ops'},{k:'go.6',t:'Revenue'}]}]},
+{k:'g.dep',t:'Dependencies',s:'Twelve',g:[
+ {h:'Critical',i:[{k:'gd.1',t:'Navitaire'},{k:'gd.2',t:'GoNow'},{k:'gd.3',t:'Offer and RM'},{k:'gd.4',t:'Identity'},{k:'gd.5',t:'Payments'},{k:'gd.6',t:'Event backbone'},{k:'gd.7',t:'Observability'},{k:'gd.8',t:'Commercial terms'},{k:'gd.9',t:'Operating model'}]},
+ {h:'New',i:[{k:'gd.10',t:'Mandate service'},{k:'gd.11',t:'Agent gateway'}]},
+ {h:'High',i:[{k:'gd.12',t:'Loyalty'}]}]},
+{k:'g.road',t:'Roadmap',s:'12 months',g:[
+ {h:'Phases',f:1,i:[{k:'gr.1',t:'0–3m Baseline',d:'Gate: start PoC'},{k:'gr.2',t:'3–6m Prove',d:'Gate: external pilot'},{k:'gr.3',t:'6–9m Pilot',d:'Gate: production base'},{k:'gr.4',t:'9–12m Operate',d:'Gate: scale or revise'}]}]}];
+const J={
+book:{t:'Book and service',s:[['c.intent','Asks for a flight with a bag'],['a.shop','Assistant starts shopping'],['r.d','Calls IndiGo directly'],['b.gw','Gateway identifies the caller'],['t.caller','Certified caller may search'],['s.coal','Equal searches merged'],['s.engine','Offer built'],['t.mandate','Choice within mandate'],['e.reval','Price and seat revalidated'],['e.idem','Idempotent booking'],['o.nav','Navitaire commits'],['o.twin','Twin updated'],['k.manage','Trip served from the twin']]},
+dis:{t:'Disruption',s:[['o.ops','Delay published'],['le.cdc','Event flows'],['s.tw1','Twin shows disruption'],['lp.m3','Recovery capacity reserved'],['le.sub','Agent notified'],['k.dis','Rebooking offered'],['lm.val','Accepted within mandate'],['e.reval','New seat revalidated'],['e.commit','Rebooked'],['s.tw2','Trip view updated']]},
+retry:{t:'Agent retry',s:[['e.idem','Booking in flight'],['a.shop','Agent times out'],['lp.6','Retry counted'],['e.retry','Outcome queried, not re-booked'],['e.unclear','Unclear? Ask the source'],['e.human','Still stuck: a person'],['lt.audit','Full trail kept']]}};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ALL={},PAR={};
+const SH={customer:'Customer',assistant:'Assistant',route:'Route',boundary:'Boundary',trust:'Trust',serving:'Serving',cap:'Capabilities',exec:'Execution',sor:'Records'};
+function item(o,p){o.r=o.r||p.r;ALL[o.k]=o;PAR[o.k]=p.k;const det=o.d||o.x;
+const lab=`${esc(o.t)}${o.ill?'<span class="tag">Illustrative</span>':''}`;
+return `<div class="it${o.ill?' ill':''}" data-k="${o.k}" data-r="${o.r}">${det?`<button aria-expanded="false" data-tip="${esc(TT[o.k]||'')}" data-lv="Step"><span class="pm" aria-hidden="true">+</span>${lab}</button><div class="kids det" data-tip="${esc(TD[o.k]||'')}" data-lv="Detail">${o.d?`<p>${esc(o.d)}</p>`:''}${o.x?'<div class="x">'+o.x.map(v=>`<span>${esc(v)}</span>`).join('')+'</div>':''}</div>`:`<span tabindex="0" data-tip="${esc(TT[o.k]||'')}" data-lv="Step">${lab}</span>`}</div>`}
+function stage(n,cls,lead){n.r=n.r||'dibo';ALL[n.k]=n;
+return `<div class="col ${cls}" id="c-${n.k}" data-k="${n.k}" data-r="${n.r}"><button class="hd" data-plane="${n.pl||''}" aria-expanded="false" data-tip="${esc(TT[n.k]||'')}" data-lv="${cls==='lay'?'Enabling layer':cls==='gov'?'Governance':'Flow'}">${lead?`<span class="n">${lead}</span>`:''}<b>${esc(n.t)}</b><small>${esc(n.s)}</small><span class="pm" aria-hidden="true">+</span></button><div class="kids">${n.touch?'<div class="ticks">'+n.touch.map(k=>`<span>${SH[k]}</span>`).join('')+'</div>':''}${n.g.map((g,gi)=>`<div class="g"><button aria-expanded="false" data-tip="${esc(TT[n.k+'/'+gi]||'')}" data-lv="Group"><span class="pm" aria-hidden="true">+</span>${esc(g.h)}<span class="c">${g.i.length}</span></button><div class="kids"><div class="items${g.f?' f':''}">${g.i.map(i=>item(i,n)).join('')}</div></div></div>`).join('')}</div></div>`}
+const flow=document.getElementById('flow');
+flow.insertAdjacentHTML('beforeend',S.map((n,i)=>stage(n,'',i+1)).join(''));
+document.getElementById('lays').innerHTML=LY.map(l=>stage(l,'lay')).join('');
+document.getElementById('govs').innerHTML=GV.map(g=>stage(g,'gov')).join('');
+
+function setOpen(b,v){b.classList.toggle('open',v);const t=b.querySelector(':scope>button');if(t){t.setAttribute('aria-expanded',v);const p=t.querySelector('.pm');if(p)p.textContent=v?'−':'+'}}
+const seg=[...document.querySelectorAll('#depth button')];const mark=d=>seg.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));
+document.addEventListener('click',e=>{const b=e.target.closest('.col>button,.g>button,.it>button');if(!b)return;const x=b.parentElement;setOpen(x,!x.classList.contains('open'));mark(0)});
+function depth(d){document.querySelectorAll('.col').forEach(c=>setOpen(c,d>=2));document.querySelectorAll('.g').forEach(c=>setOpen(c,d>=3));document.querySelectorAll('.it').forEach(c=>{if(c.querySelector(':scope>button'))setOpen(c,d>=4)});mark(d)}
+seg.forEach(b=>b.onclick=()=>depth(+b.dataset.d));
+
+document.querySelectorAll('.lay').forEach(s=>{const o=ALL[s.dataset.k];const on=v=>o.touch.forEach(k=>document.getElementById('c-'+k).classList.toggle('touch',v));
+s.addEventListener('mouseenter',()=>on(true));s.addEventListener('mouseleave',()=>on(false));s.addEventListener('focusin',()=>on(true));s.addEventListener('focusout',()=>on(false))});
+
+const svg=document.getElementById('wires');
+function pos(el){let x=0,y=0,e=el;while(e&&e!==flow){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}}
+const HD=k=>pos(document.querySelector(`#c-${k}>.hd`));
+function wires(){svg.setAttribute('width',flow.scrollWidth);svg.setAttribute('height',flow.offsetHeight);
+const cs=getComputedStyle(document.body),ind=cs.getPropertyValue('--ind').trim()||'#001b94',rd=cs.getPropertyValue('--read').trim()||'#0b8f7c';
+let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${ind}"/></marker><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${rd}"/></marker></defs>`;
+for(let i=0;i<S.length-1;i++){const a=HD(S[i].k),b=HD(S[i+1].k),y=a.y+32;h+=`<line x1="${a.x+a.w+2}" y1="${y}" x2="${b.x-3}" y2="${y}" stroke="${ind}" stroke-width="2" marker-end="url(#ah)" ${S[i].k==='serving'?'marker-start="url(#ah)"':''}/>`}
+const s=HD('sor'),v=HD('serving'),yy=s.y-16;
+h+=`<path d="M${s.x+s.w/2} ${s.y-2} V${yy} H${v.x+v.w/2} V${v.y-5}" fill="none" stroke="${rd}" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar)"/><text x="${(s.x+s.w/2+v.x+v.w/2)/2}" y="${yy-5}" text-anchor="middle" fill="${rd}" font-size="11" font-weight="600" font-family="Inter,sans-serif">events feed the twin</text>`;
+svg.innerHTML=h}
+new ResizeObserver(wires).observe(flow);if(document.fonts)document.fonts.ready.then(wires);wires();
+
+
+const tip=document.getElementById('tip');let tEl=null;
+function place(el){const r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-w-8);let y=r.bottom+8;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function showTip(el){const t=el.dataset.tip;if(!t){hideTip();return}tEl=el;tip.innerHTML='<b>'+esc(el.dataset.lv)+'</b>'+esc(t);tip.classList.add('on');place(el)}
+function hideTip(){tEl=null;tip.classList.remove('on')}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el&&el!==tEl)showTip(el);else if(!el&&tEl)hideTip()});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el)});
+document.addEventListener('focusout',hideTip);
+addEventListener('scroll',()=>{if(tEl)place(tEl)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+const miss=[];[...S,...LY,...GV].forEach(n=>{if(!TT[n.k])miss.push(n.k);n.g.forEach((g,i)=>{if(!TT[n.k+'/'+i])miss.push(n.k+'/'+i);g.i.forEach(o=>{if(!TT[o.k])miss.push(o.k);if((o.d||o.x)&&!TD[o.k])miss.push('TD:'+o.k)})})});window.__miss=miss;
+
+const rt=document.getElementById('rt');
+rt.onchange=()=>{const r=rt.value;document.querySelectorAll('.it').forEach(e=>e.classList.toggle('rdim',!!r&&!ALL[e.dataset.k].r.includes(r)));
+document.querySelectorAll('.col').forEach(c=>c.querySelector(':scope>.hd').classList.toggle('rdim',!!r&&!ALL[c.dataset.k].r.includes(r)))};
+
+const jr=document.getElementById('jr'),cap=document.getElementById('cap'),jt=document.getElementById('jt');
+Object.entries(J).forEach(([k,j])=>jr.insertAdjacentHTML('beforeend',`<option value="${k}">${esc(j.t)}</option>`));
+let cur=null,st=0;
+function reveal(e){let p=e;while(p){if(p.classList&&(p.classList.contains('col')||p.classList.contains('g')||(p.classList.contains('it')&&p.querySelector(':scope>button'))))setOpen(p,true);p=p.parentElement}}
+function show(){document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const [k,t]=cur.s[st];const e=document.querySelector(`[data-k="${k}"]`);
+if(e){reveal(e);e.classList.add('hl');setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'center',inline:'center'}),50)}
+jt.textContent=`${st+1}/${cur.s.length} · ${ALL[PAR[k]].t} › ${ALL[k].t}: ${t}`;cap.classList.add('on');mark(0)}
+function stop(){cur=null;cap.classList.remove('on');jr.value='';document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'))}
+jr.onchange=()=>{if(!jr.value)return stop();depth(1);cur=J[jr.value];st=0;show()};
+document.getElementById('jp').onclick=()=>{if(cur&&st>0){st--;show()}};
+document.getElementById('jn').onclick=()=>{if(cur&&st<cur.s.length-1){st++;show()}else stop()};
+document.getElementById('jx').onclick=stop;
+document.addEventListener('keydown',e=>{if(!cur||e.target.tagName==='SELECT')return;if(e.key==='ArrowRight'){document.getElementById('jn').click()}if(e.key==='ArrowLeft'){document.getElementById('jp').click()}if(e.key==='Escape')stop()});
+}
+</script>
+</body>
+</html>
